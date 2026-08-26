@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Medbay</name>
+	<author>AIvanCP</author>
+	<packageId>AIvanCP.medbay</packageId>
+	<supportedVersions>
+		<li>1.6</li>
+	</supportedVersions>
+	<description>Seven end-game medical buildings that treat patients without a doctor standing over them.
+
+No DLC required. No Harmony.
+
+THE BUILDINGS
+- TRIAGE BAY. The all-in-one. Takes as many patients as you can carry to it and works on all of them at once: tends wounds, closes injuries, drives back disease, and runs a neural settling cycle that burns off the worst of what a patient has been through. Its medical stats are deliberately above the best hospital bed any furniture mod ships, because this is the end of the tech tree.
+- HYPERBARIC MODULE. Bolts onto a triage bay and makes it treat much faster, for a lot more power.
+- DIALYSIS UNIT. Clears toxic buildup about four times faster than the body manages alone, and brings drug tolerances down with it. The toxins do not vanish - it packs them into wastepacks.
+- DETOX CHAMBER. Cures addiction, many patients at once. It does not delete the addiction; it holds the patient so the mood spiral cannot happen and drives withdrawal through twice as fast.
+- REHABILITATION FRAME. Fifteen days and twelve glitterworld medicine to undo one permanent injury, scar or chronic condition.
+- VACCINATION POD. Four hours for a fortnight of primed immunity. The only preventive medicine in the game.
+- STERILIZATION EMITTER. While it has power, the room reads as sterile no matter what has been walked through it.
+- VAPOR DIFFUSER. Load it with something and everyone in the ROOM breathes the result - medicine primes the immune system, smokeleaf dulls pain, psychite speeds work up. The effect fades shortly after anyone leaves, so the room has to be built around it.
+
+FILLING GAPS THE BASE GAME LEAVES OPEN
+Two of these exist because vanilla genuinely has nothing:
+- ToxicBuildup decays at -0.08/day on its own and there is no recipe, item or building anywhere that touches it.
+- There is no recipe to cure an addiction at all. The only vanilla answer is cold turkey and the mood collapse that comes with it.
+
+PATIENTS ARE SAFE
+Occupants are held in suspension. Nothing happens to them that the machine does not do on purpose, so nobody bleeds out, starves or breaks down waiting their turn. Deconstructing or destroying a building releases everyone alive first.
+
+WORKS WITH YOUR OTHER MODS
+Vitals monitors link straight on, and so do the medical facilities other mods ship - they are found by which stats they offer, not by name, so a modded monitor connects without either mod knowing the other exists. If a mod gives these buildings a quality rating, treatment speed scales with it.
+
+BEFORE YOU UNINSTALL
+Mod settings has a "Prepare for uninstall" button that empties every pod on every map in one click. Use it, then save, then remove the mod. Removing it with people still inside deletes them along with the building, and no mod can prevent that.
+
+Safe to add to an existing save.</description>
+	<loadAfter>
+		<li>ludeon.rimworld</li>
+	</loadAfter>
+</ModMetaData>

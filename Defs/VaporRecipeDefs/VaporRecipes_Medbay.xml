@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    What the diffuser makes of each item.
+
+    Any mod can add its own with a single file like this one and no dependency on Medbay
+    beyond the def type. Put MayRequire on the whole node and a foreign ThingDef can never
+    cause a cross-reference error:
+
+      <Medbay.VaporRecipeDef MayRequire="some.mod.id">
+        <defName>MyMod_Vapor_Whatever</defName>
+        <item>SomeDrug</item>
+        <hediff>SomeHediff</hediff>
+        <hoursPerItem>6</hoursPerItem>
+      </Medbay.VaporRecipeDef>
+
+    An item with no recipe is simply refused by the diffuser, so there is no silent
+    "burns your stuff for nothing" failure mode.
+  -->
+
+  <!-- Medicine: the hospital-ward setup. -->
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_HerbalMedicine</defName>
+    <item>MedicineHerbal</item>
+    <hediff>MB_Vapor_Antiseptic</hediff>
+    <hoursPerItem>6</hoursPerItem>
+    <severity>0.6</severity>
+  </Medbay.VaporRecipeDef>
+
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_IndustrialMedicine</defName>
+    <item>MedicineIndustrial</item>
+    <hediff>MB_Vapor_Antiseptic</hediff>
+    <hoursPerItem>8</hoursPerItem>
+  </Medbay.VaporRecipeDef>
+
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_UltratechMedicine</defName>
+    <item>MedicineUltratech</item>
+    <hediff>MB_Vapor_Prophylaxis</hediff>
+    <hoursPerItem>12</hoursPerItem>
+  </Medbay.VaporRecipeDef>
+
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_Penoxycyline</defName>
+    <item>Penoxycyline</item>
+    <hediff>MB_Vapor_Prophylaxis</hediff>
+    <hoursPerItem>10</hoursPerItem>
+  </Medbay.VaporRecipeDef>
+
+  <!-- Recreational: the mess hall or barracks setup. Cheap, and it costs you sharpness. -->
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_Beer</defName>
+    <item>Beer</item>
+    <hediff>MB_Vapor_Calm</hediff>
+    <hoursPerItem>4</hoursPerItem>
+  </Medbay.VaporRecipeDef>
+
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_SmokeleafJoint</defName>
+    <item>SmokeleafJoint</item>
+    <hediff>MB_Vapor_Haze</hediff>
+    <hoursPerItem>5</hoursPerItem>
+  </Medbay.VaporRecipeDef>
+
+  <!-- Stimulant: the workshop setup. Fast work, no sleep. -->
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_Flake</defName>
+    <item>Flake</item>
+    <hediff>MB_Vapor_Stimulant</hediff>
+    <hoursPerItem>4</hoursPerItem>
+    <severity>0.7</severity>
+  </Medbay.VaporRecipeDef>
+
+  <Medbay.VaporRecipeDef>
+    <defName>MB_Vapor_Yayo</defName>
+    <item>Yayo</item>
+    <hediff>MB_Vapor_Stimulant</hediff>
+    <hoursPerItem>3</hoursPerItem>
+  </Medbay.VaporRecipeDef>
+
+</Defs>

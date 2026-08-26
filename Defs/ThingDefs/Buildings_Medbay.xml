@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ============================================================ shared base -->
+  <ThingDef Name="MB_PodRackBase" ParentName="BuildingBase" Abstract="True">
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <castEdgeShadows>true</castEdgeShadows>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <blockWind>true</blockWind>
+    <canOverlapZones>false</canOverlapZones>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <designationCategory>Misc</designationCategory>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <haulToContainerDuration>90</haulToContainerDuration>
+    </building>
+    <comps>
+      <!-- Vitals monitors and the medical facilities other mods ship are appended to this
+           list at startup by Medbay.FacilityCompat, found by which stats they offer. -->
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>VitalsMonitor</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- ============================================================ triage bay -->
+  <ThingDef ParentName="MB_PodRackBase">
+    <defName>MB_TriageBay</defName>
+    <label>triage bay</label>
+    <thingClass>Medbay.Building_TriageBay</thingClass>
+    <description>Treats every patient inside at once, around the clock, with no doctor attending.\n\nTends wounds, closes injuries at about 26 severity a day - the same as a good doctor working a good hospital bed - drives back infection and disease, and burns off bad memories two and a half times faster than they fade on their own.\n\nPatients are held in suspension, so nobody bleeds out, starves, wakes up or breaks down while they wait their turn. Takes as many people as you can carry to it.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/TriageBay</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.7,0.5,2.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>26000</WorkToBuild>
+      <Mass>90</Mass>
+      <Flammability>0.4</Flammability>
+      <Cleanliness>1.2</Cleanliness>
+      <!-- Deliberately above the best hospital bed any furniture mod ships: this is the
+           end of the medical tech tree, and the numbers should say so. MedicalTendQuality
+           is not decoration here - Building_MedicalPodRack reads it to set its own speed. -->
+      <MedicalTendQualityOffset>0.20</MedicalTendQualityOffset>
+      <ImmunityGainSpeedFactor>1.25</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>1.15</SurgerySuccessChanceFactor>
+      <Comfort>0.90</Comfort>
+    </statBases>
+    <costList>
+      <Steel>250</Steel>
+      <Plasteel>150</Plasteel>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Gold>20</Gold>
+    </costList>
+    <uiOrder>2400</uiOrder>
+    <researchPrerequisites>
+      <li>MB_ClinicalAutomation</li>
+    </researchPrerequisites>
+    <comps Inherit="True">
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+        <idlePowerDraw>120</idlePowerDraw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ hyperbaric module -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MB_HyperbaricModule</defName>
+    <label>hyperbaric module</label>
+    <description>Bolts onto a triage bay and makes it treat faster: 26 severity a day becomes 32, and a second module takes it to 38.\n\nHas to sit within 4 tiles of the bay with line of sight to it. Two per bay is the limit. Draws 350 W each.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/HyperbaricModule</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2401</uiOrder>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>25</Mass>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>MB_AdvancedClinical</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>350</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>2</maxSimultaneous>
+        <maxDistance>3.9</maxDistance>
+        <statOffsets>
+          <MedicalTendQualityOffset>0.25</MedicalTendQualityOffset>
+          <ImmunityGainSpeedFactor>0.10</ImmunityGainSpeedFactor>
+        </statOffsets>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- ============================================================ dialysis unit -->
+  <ThingDef ParentName="MB_PodRackBase">
+    <defName>MB_DialysisUnit</defName>
+    <label>dialysis unit</label>
+    <thingClass>Medbay.Building_DialysisUnit</thingClass>
+    <description>Clears toxic buildup about four times faster than a body manages alone, and brings drug tolerances down at the same time.\n\nToxic buildup fades at 0.08 a day by itself, and no vanilla recipe, item or building touches it at all. This does 0.35 a day, so a colonist at 80% is clear in roughly two days instead of ten.\n\nThe toxins are not destroyed, only moved - the unit packs them into wastepacks.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/DialysisUnit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>340</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>55</Mass>
+      <Flammability>0.4</Flammability>
+      <Cleanliness>0.6</Cleanliness>
+      <MedicalTendQualityOffset>0.05</MedicalTendQualityOffset>
+    </statBases>
+    <costList>
+      <Steel>160</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <uiOrder>2402</uiOrder>
+    <researchPrerequisites>
+      <li>MB_ClinicalAutomation</li>
+    </researchPrerequisites>
+    <comps Inherit="True">
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+        <idlePowerDraw>60</idlePowerDraw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ detox chamber -->
+  <ThingDef ParentName="MB_PodRackBase">
+    <defName>MB_DetoxChamber</defName>
+    <label>detox chamber</label>
+    <thingClass>Medbay.Building_DetoxChamber</thingClass>
+    <description>Cures addiction, several patients at a time.\n\nIt does not delete the addiction. It holds the patient so the mood collapse and the mental breaks cannot happen, and drives withdrawal through twice as fast - eight days becomes four, for about four medicine.\n\nThere is no vanilla recipe to cure an addiction anywhere in the game. Cold turkey and the spiral that comes with it is the only other option.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/DetoxChamber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.7,0.5,2.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>70</Mass>
+      <Flammability>0.4</Flammability>
+      <Cleanliness>0.6</Cleanliness>
+    </statBases>
+    <costList>
+      <Steel>180</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <uiOrder>2403</uiOrder>
+    <researchPrerequisites>
+      <li>MB_ClinicalAutomation</li>
+    </researchPrerequisites>
+    <comps Inherit="True">
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+        <idlePowerDraw>60</idlePowerDraw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ rehabilitation frame -->
+  <ThingDef ParentName="MB_PodRackBase">
+    <defName>MB_RehabFrame</defName>
+    <label>rehabilitation frame</label>
+    <thingClass>Medbay.Building_RehabFrame</thingClass>
+    <description>Undoes one permanent injury per patient: a scar, an old badly-set wound, a chronic condition.\n\nFifteen days and twelve glitterworld medicine each, one patient at a time. That is roughly 600 silver of medicine against the 1300 a healer serum costs, traded for your time.\n\nNeeds glitterworld medicine specifically, and ignores the 'do not use glitterworld' setting - nothing weaker will do the work.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/RehabFrame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>420</MaxHitPoints>
+      <WorkToBuild>34000</WorkToBuild>
+      <Mass>85</Mass>
+      <Flammability>0.3</Flammability>
+      <Cleanliness>1.0</Cleanliness>
+      <MedicalTendQualityOffset>0.15</MedicalTendQualityOffset>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <Plasteel>200</Plasteel>
+      <ComponentSpacer>10</ComponentSpacer>
+      <Gold>40</Gold>
+    </costList>
+    <uiOrder>2404</uiOrder>
+    <researchPrerequisites>
+      <li>MB_AdvancedClinical</li>
+    </researchPrerequisites>
+    <comps Inherit="True">
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>500</basePowerConsumption>
+        <idlePowerDraw>150</idlePowerDraw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ vaccination pod -->
+  <ThingDef ParentName="MB_PodRackBase">
+    <defName>MB_VaccinationPod</defName>
+    <label>vaccination pod</label>
+    <thingClass>Medbay.Building_VaccinationPod</thingClass>
+    <description>Four hours in the pod and the patient gains immunity 35% faster for the next fifteen days.\n\nThat is the difference between surviving plague and not, and it is the only preventive medicine in the game - everything else in a colony's cupboard is a reaction to something that has already gone wrong.\n\nTreats several patients at once.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/VaccinationPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>11000</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>0.4</Flammability>
+      <Cleanliness>0.6</Cleanliness>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <uiOrder>2405</uiOrder>
+    <researchPrerequisites>
+      <li>MB_ClinicalAutomation</li>
+    </researchPrerequisites>
+    <comps Inherit="True">
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+        <idlePowerDraw>40</idlePowerDraw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ sterilization emitter -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MB_SterilizationEmitter</defName>
+    <label>sterilization emitter</label>
+    <thingClass>Medbay.Building_SterilizationEmitter</thingClass>
+    <description>While it has power, the room counts as sterile no matter what has been walked through it. Cleanliness +25.\n\nFor scale, the dirtiest building in the base game sits at -20, so one emitter is enough to rescue an entire operating theatre from the mud people track in.\n\nTakes one tile. Cut the power and the room goes back to whatever it really is.</description>
+    <graphicData>
+      <texPath>Things/Building/Medbay/SterilizationEmitter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2406</uiOrder>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>0.4</Flammability>
+      <!-- For scale: a butcher table is -20 and the cleanest vanilla terrain is under +1.
+           StatPart_PoweredCleanliness zeroes this the moment the power goes. -->
+      <Cleanliness>25</Cleanliness>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>MB_ClinicalAutomation</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ vapor diffuser -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MB_VaporDiffuser</defName>
+    <label>vapor diffuser</label>
+    <thingClass>Medbay.Building_VaporDiffuser</thingClass>
+    <description>Pick one item for it to vapourise, and everyone in the room breathes the result.\n\nMedicine primes the immune system against disease, herbal medicine does the same more gently, smokeleaf dulls pain, psychite speeds work up. Press 'Choose vapour' and the window lists every option with its effect, how long one item lasts and how many you have in store - nothing is applied until you confirm.\n\nThe effect belongs to the room and fades shortly after anyone walks out, so it is only as useful as the room you build around it. One item runs it for several hours, and a bar on the building shows how far through it is.\n\nTakes one tile and sits on a table or a shelf. Draws 90 W.</description>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Medbay/VaporDiffuser</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <!--
+      Non-edifice, zero fillage, standable. That combination is what lets it be built on a
+      cell that already holds a table or shelf, the same way vanilla lets you put a lamp
+      against a wall - a diffuser is an appliance, not a wall.
+    -->
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <blockLight>false</blockLight>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <canOverlapZones>true</canOverlapZones>
+    <building>
+      <isEdifice>false</isEdifice>
+      <haulToContainerDuration>60</haulToContainerDuration>
+    </building>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2407</uiOrder>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>MB_ClinicalAutomation</li>
+    </researchPrerequisites>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>90</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+  </ThingDef>
+
+</Defs>

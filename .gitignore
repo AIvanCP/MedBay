@@ -1,0 +1,61 @@
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# .NET / Mono
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+# RimWorld mod development
+Source/**/obj/
+Source/**/bin/
+*.cache
+*.dll.mdb
+*.pdb
+
+# Never ship someone else's Harmony. This mod does not use it at all, but a stray copy
+# in Assemblies/ would still be loaded by RimWorld.
+Assemblies/0Harmony.dll
+
+# NOTE: Assemblies/ is deliberately NOT ignored.
+# RimWorld loads the compiled DLL straight out of Assemblies/, so players who
+# download the repo as a zip need it committed. Never commit a .bak file in
+# there though - RimWorld will happily try to load that too.
+Assemblies/*.bak
+Assemblies/*.old
+
+# Local logs and scratch notes
+Player.log
+error_List.txt
+*.orig
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

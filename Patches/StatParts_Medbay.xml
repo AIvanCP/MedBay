@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- RoomStatWorker_Cleanliness asks each thing for its Cleanliness stat directly, so a
+       StatPart is the only place a powered/unpowered distinction can be made. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="Cleanliness"]</xpath>
+    <value>
+      <parts>
+        <li Class="Medbay.StatPart_PoweredCleanliness"/>
+      </parts>
+    </value>
+  </Operation>
+</Patch>

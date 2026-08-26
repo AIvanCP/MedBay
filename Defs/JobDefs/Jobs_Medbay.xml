@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <JobDef>
+    <defName>MB_CarryToMedicalPod</defName>
+    <driverClass>Medbay.JobDriver_CarryToMedicalPod</driverClass>
+    <reportString>carrying TargetB to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

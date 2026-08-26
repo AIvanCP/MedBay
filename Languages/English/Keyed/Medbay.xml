@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Generic -->
+  <MB_Unlimited>unlimited</MB_Unlimited>
+  <MB_Empty>Nobody is inside.</MB_Empty>
+  <MB_Release>Release</MB_Release>
+  <MB_ReleaseAll>Release everyone</MB_ReleaseAll>
+  <MB_QueueAll>Queue all</MB_QueueAll>
+  <MB_QueueNone>Clear queue</MB_QueueNone>
+
+  <!-- Acceptance reports -->
+  <MB_AlreadyInside>Already inside.</MB_AlreadyInside>
+  <MB_RackFull>No free pod.</MB_RackFull>
+  <MB_NotTreatable>{PAWN_nameDef} cannot be treated by this machine.</MB_NotTreatable>
+  <MB_NotYours>Not one of your people.</MB_NotYours>
+  <MB_NothingToFilter>{PAWN_nameDef} has no toxins or tolerances to filter.</MB_NothingToFilter>
+  <MB_NoAddiction>{PAWN_nameDef} is not addicted to anything treatable.</MB_NoAddiction>
+  <MB_NothingPermanent>{PAWN_nameDef} has no permanent injury to rebuild.</MB_NothingPermanent>
+  <MB_AlreadyVaccinated>{PAWN_nameDef} is already vaccinated.</MB_AlreadyVaccinated>
+
+  <!-- Gizmos -->
+  <MB_Gizmo_Load>Admit patients</MB_Gizmo_Load>
+  <MB_Gizmo_Load_Desc>Choose who the doctors should carry to this machine.</MB_Gizmo_Load_Desc>
+  <MB_Gizmo_Occupants>Occupants ({0})</MB_Gizmo_Occupants>
+  <MB_Gizmo_Occupants_Desc>See who is inside, how far along their treatment is, and release any of them.</MB_Gizmo_Occupants_Desc>
+
+  <!-- Inspect pane -->
+  <MB_Inspect_Occupants>Occupants: {0} / {1}</MB_Inspect_Occupants>
+  <MB_Inspect_Medicine>Medicine: {0} per day</MB_Inspect_Medicine>
+  <MB_Inspect_Factor>Treatment rate: {0}</MB_Inspect_Factor>
+  <MB_Inspect_Queued>Waiting to be carried in: {0}</MB_Inspect_Queued>
+  <MB_Inspect_Recovered>Recovered and ready to leave: {0} of {1}</MB_Inspect_Recovered>
+  <MB_Inspect_Sterilizing>Sterile field active: {0} cleanliness</MB_Inspect_Sterilizing>
+  <MB_Inspect_SterilizerOff>Sterile field down - this room is only as clean as its floor.</MB_Inspect_SterilizerOff>
+  <MB_Inspect_DiffuserIdle>Idle - load something to diffuse.</MB_Inspect_DiffuserIdle>
+  <MB_Inspect_DiffuserLoaded>Loaded: {0} item(s)</MB_Inspect_DiffuserLoaded>
+  <MB_Stat_NoPower>No power</MB_Stat_NoPower>
+
+  <!-- Load dialog -->
+  <MB_Dialog_LoadTitle>Admit patients</MB_Dialog_LoadTitle>
+  <MB_Dialog_LoadHint>Ticked pawns are queued. A colonist with Doctor work enabled still has to walk over and carry them in, so nothing happens until somebody is free.</MB_Dialog_LoadHint>
+  <MB_StatusInside>inside</MB_StatusInside>
+  <MB_StatusQueued>queued</MB_StatusQueued>
+
+  <!-- Occupants dialog -->
+  <MB_Dialog_OccupantsTitle>Occupants ({0})</MB_Dialog_OccupantsTitle>
+  <MB_Dialog_OccupantsHint>Patients are held in suspension: nothing happens to them that this machine does not do on purpose. They cannot bleed out, starve or break down while they wait.</MB_Dialog_OccupantsHint>
+  <MB_Row_Days>({0} days)</MB_Row_Days>
+  <MB_Row_Treating>treating - {0} health</MB_Row_Treating>
+  <MB_Row_Recovered>recovered</MB_Row_Recovered>
+  <MB_Row_Toxic>toxic buildup {0}</MB_Row_Toxic>
+  <MB_Row_Clearing>clearing tolerances</MB_Row_Clearing>
+  <MB_Row_Withdrawal>{0} - {1} left</MB_Row_Withdrawal>
+  <MB_Row_Clean>clean</MB_Row_Clean>
+  <MB_Row_Rebuilding>rebuilding: {0}</MB_Row_Rebuilding>
+  <MB_Row_NothingLeft>nothing left to rebuild</MB_Row_NothingLeft>
+  <MB_Row_Vaccinating>vaccinating - {0}</MB_Row_Vaccinating>
+  <MB_Row_Vaccinated>vaccinated</MB_Row_Vaccinated>
+  <MB_ConfirmReleaseAll>Release all {0} occupants, finished or not?</MB_ConfirmReleaseAll>
+
+  <!-- Messages and reports -->
+  <MB_MessageTreatmentDone>{PAWN_nameDef} has finished treatment.</MB_MessageTreatmentDone>
+  <MB_MessageRecovered>{PAWN_nameDef} has recovered and left the triage bay.</MB_MessageRecovered>
+  <MB_MessageClean>{PAWN_nameDef} is clean and has left the detox chamber.</MB_MessageClean>
+  <MB_MessageRehabDone>{PAWN_nameDef} has finished in the rehabilitation frame.</MB_MessageRehabDone>
+  <MB_MessageScarHealed>{PAWN_nameDef}: the rehabilitation frame rebuilt {1}.</MB_MessageScarHealed>
+  <MB_MessageVaccinated>{PAWN_nameDef} has been vaccinated.</MB_MessageVaccinated>
+  <MB_ReportCarryToPod>Carrying {PAWN_nameDef} to a treatment pod.</MB_ReportCarryToPod>
+
+  <!-- Mod settings -->
+  <MB_Setting_TriageCap>Patients per triage bay: {0}</MB_Setting_TriageCap>
+  <MB_Setting_DialysisCap>Patients per dialysis unit: {0}</MB_Setting_DialysisCap>
+  <MB_Setting_DetoxCap>Patients per detox chamber: {0}</MB_Setting_DetoxCap>
+  <MB_Setting_VaccCap>Patients per vaccination pod: {0}</MB_Setting_VaccCap>
+  <MB_Setting_Treatment>Treatment speed: {0}</MB_Setting_Treatment>
+  <MB_Setting_Medicine>Medicine consumption: {0}</MB_Setting_Medicine>
+  <MB_Setting_DiffuserBuffer>Vapor diffuser buffer: {0} hours</MB_Setting_DiffuserBuffer>
+  <MB_Setting_AutoRelease>Release patients when treatment finishes</MB_Setting_AutoRelease>
+  <MB_Setting_AutoRelease_Tip>Off means they stay in the pod, marked as done, until you let them out yourself.</MB_Setting_AutoRelease_Tip>
+  <MB_Setting_ReleaseToBed>Release patients into a medical bed</MB_Setting_ReleaseToBed>
+  <MB_Setting_ReleaseToBed_Tip>Released patients are placed in a free medical bed instead of on the floor beside the machine. Prisoners go to a prisoner bed.</MB_Setting_ReleaseToBed_Tip>
+  <MB_Setting_WorkWithoutMedicine>Keep working at 25% when medicine runs out</MB_Setting_WorkWithoutMedicine>
+  <MB_Setting_WorkWithoutMedicine_Tip>Off means treatment stops dead until medicine is available again. Patients are never in danger either way.</MB_Setting_WorkWithoutMedicine_Tip>
+  <MB_Setting_AllowGlitter>Let pods use glitterworld medicine</MB_Setting_AllowGlitter>
+  <MB_Setting_AllowGlitter_Tip>Off by default. Pods already prefer the weakest medicine that works, but this makes sure they can never touch your glitterworld stock. The rehabilitation frame ignores this - it requires glitterworld medicine by design.</MB_Setting_AllowGlitter_Tip>
+  <MB_Setting_DetoxLuci>Detox chambers accept luciferium addiction</MB_Setting_DetoxLuci>
+  <MB_Setting_DetoxLuci_Tip>Off by default. Luciferium was designed as a permanent trap, and a machine that walked people out of it removes the entire point of the drug.</MB_Setting_DetoxLuci_Tip>
+  <MB_Setting_Reset>Reset to defaults</MB_Setting_Reset>
+
+  <!-- Uninstall safety -->
+  <MB_Setting_UninstallWarning>Patients currently inside pods, across all maps: {0}\n\nRemoving this mod while anyone is still inside will DELETE them along with the building. Nothing in the mod can prevent that, because once the mod is gone none of its code runs. Empty the pods first.</MB_Setting_UninstallWarning>
+  <MB_Setting_Uninstall>Prepare for uninstall (empty every pod)</MB_Setting_Uninstall>
+  <MB_ConfirmUninstall>Release all {0} patients from every pod on every map?\n\nThey will be placed in medical beds where possible. Do this before removing the mod, then save.</MB_ConfirmUninstall>
+  <MB_UninstallDone>{0} patient(s) released. It is now safe to save and remove Medbay.</MB_UninstallDone>
+  <MB_UninstallNothingToDo>No pod has anyone inside. It is already safe to remove Medbay.</MB_UninstallNothingToDo>
+
+
+  <!-- ============================================== vapor diffuser selection -->
+  <MB_Vapor_Title>Choose what to vapourise</MB_Vapor_Title>
+  <MB_Vapor_Subtitle>The diffuser burns one kind of item at a time and everyone in the room breathes the result. Nothing is applied until you press Confirm.</MB_Vapor_Subtitle>
+  <MB_Vapor_SearchHint>  search by item or effect...</MB_Vapor_SearchHint>
+  <MB_Vapor_Clear>Clear</MB_Vapor_Clear>
+  <MB_Vapor_NoMatch>Nothing matches that search.</MB_Vapor_NoMatch>
+  <MB_Vapor_InStock>{0} in stock</MB_Vapor_InStock>
+  <MB_Vapor_NoneInStock>none in stock</MB_Vapor_NoneInStock>
+  <MB_Vapor_Gives>Gives: {0}</MB_Vapor_Gives>
+  <MB_Vapor_Detail>{0} hours per item, strength {1}</MB_Vapor_Detail>
+  <MB_Vapor_Cancel>Cancel</MB_Vapor_Cancel>
+  <MB_Vapor_ClearChoice>Load nothing</MB_Vapor_ClearChoice>
+  <MB_Vapor_Confirm>Confirm</MB_Vapor_Confirm>
+  <MB_Vapor_Gizmo>Choose vapour</MB_Vapor_Gizmo>
+  <MB_Vapor_GizmoDesc_None>Nothing selected. Haulers will not bring anything until you pick something.</MB_Vapor_GizmoDesc_None>
+  <MB_Vapor_GizmoDesc>Currently set to {0}, which gives {1}. Click to change.</MB_Vapor_GizmoDesc>
+
+  <MB_Inspect_DiffuserNoChoice>Nothing selected - press "Choose vapour" to pick one.</MB_Inspect_DiffuserNoChoice>
+  <MB_Inspect_DiffuserSet>Set to {0}, giving {1}.</MB_Inspect_DiffuserSet>
+
+  <MB_Inspect_Diffusing>Diffusing {0}: everyone here gets {1}. {3} through this item, {2}h left.</MB_Inspect_Diffusing>
+</LanguageData>

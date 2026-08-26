@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <WorkGiverDef>
+    <defName>MB_CarryToMedicalPod</defName>
+    <label>carry patients to treatment pods</label>
+    <giverClass>Medbay.WorkGiver_CarryToMedicalPod</giverClass>
+    <workType>Doctor</workType>
+    <verb>carry</verb>
+    <gerund>carrying to a treatment pod</gerund>
+    <priorityInType>75</priorityInType>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MB_HaulToVaporDiffuser</defName>
+    <label>load vapor diffuser</label>
+    <giverClass>Medbay.WorkGiver_HaulToVaporDiffuser</giverClass>
+    <workType>Hauling</workType>
+    <verb>load</verb>
+    <gerund>loading</gerund>
+    <priorityInType>108</priorityInType>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+</Defs>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Every vapour hediff carries HediffCompProperties_Disappears. The diffuser rewrites
+       ticksToDisappear every interval a pawn is in the room, so the timer only ever runs
+       down once they have walked out. That is what makes the effect belong to the ROOM. -->
+  <HediffDef Name="MB_VaporBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.80, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="MB_VaporBase">
+    <defName>MB_Vapor_Antiseptic</defName>
+    <label>antiseptic vapour</label>
+    <description>The air is thick with atomised medicine. Wounds are less likely to turn, and the immune system has help.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.25</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MB_VaporBase">
+    <defName>MB_Vapor_Prophylaxis</defName>
+    <label>prophylactic vapour</label>
+    <description>Aerosolised antibiotics. Infection struggles to get a foothold at all in here.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.40</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MB_VaporBase">
+    <defName>MB_Vapor_Calm</defName>
+    <label>calming vapour</label>
+    <description>Warm, heavy air that takes the edge off everything. Pleasant. Not helpful for precise work.</description>
+    <stages>
+      <li>
+        <painFactor>0.85</painFactor>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MB_VaporBase">
+    <defName>MB_Vapor_Haze</defName>
+    <label>smokeleaf haze</label>
+    <description>Thick smokeleaf smoke. Nothing hurts much, and nothing gets done quickly either.</description>
+    <stages>
+      <li>
+        <painFactor>0.60</painFactor>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <WorkSpeedGlobal>-0.10</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MB_VaporBase">
+    <defName>MB_Vapor_Stimulant</defName>
+    <label>stimulant vapour</label>
+    <description>Aerosolised psychite. Everyone in here is working faster than their body would prefer.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+          <RestFallRateFactor>0.35</RestFallRateFactor>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ pod hediffs -->
+
+  <HediffDef>
+    <defName>MB_Vaccinated</defName>
+    <label>vaccinated</label>
+    <labelNoun>vaccination</labelNoun>
+    <hediffClass>HediffWithComps</hediffClass>
+    <description>A primed immune system. Diseases take hold more slowly and are fought off faster.\n\nWears off after about fifteen days.</description>
+    <defaultLabelColor>(0.45, 0.80, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.35</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MB_PodRecovery</defName>
+    <label>post-treatment fatigue</label>
+    <labelNoun>post-treatment fatigue</labelNoun>
+    <hediffClass>HediffWithComps</hediffClass>
+    <description>The wooziness that follows a long stretch in a treatment pod. Harmless, and gone within a day.</description>
+    <defaultLabelColor>(0.7, 0.7, 0.55)</defaultLabelColor>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.2</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

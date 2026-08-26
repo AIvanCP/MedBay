@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>MB_ClinicalAutomation</defName>
+    <label>clinical automation</label>
+    <description>Build treatment pods that work a patient without a doctor standing over them: triage bays, dialysis units, detox chambers, vaccination pods, and the machinery that keeps a ward sterile.</description>
+    <techLevel>Spacer</techLevel>
+    <baseCost>3500</baseCost>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+      <li>MedicineProduction</li>
+    </prerequisites>
+    <researchViewX>11.00</researchViewX>
+    <researchViewY>1.10</researchViewY>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>MB_AdvancedClinical</defName>
+    <label>reconstructive medicine</label>
+    <description>Hyperbaric treatment modules, and the rehabilitation frame: a machine that can undo an injury the rimworld already called permanent.</description>
+    <techLevel>Ultra</techLevel>
+    <baseCost>7000</baseCost>
+    <prerequisites>
+      <li>MB_ClinicalAutomation</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>13.00</researchViewX>
+    <researchViewY>1.10</researchViewY>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+</Defs>
