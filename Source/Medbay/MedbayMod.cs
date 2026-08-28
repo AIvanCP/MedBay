@@ -80,8 +80,10 @@ namespace Medbay
             list.Label("MB_Setting_Medicine".Translate(Settings.medicineFactor.ToStringPercent()));
             Settings.medicineFactor = Mathf.Round(list.Slider(Settings.medicineFactor, 0f, 3f) * 20f) / 20f;
 
-            list.Label("MB_Setting_DiffuserBuffer".Translate(Settings.diffuserBufferHours.ToString("F0")));
-            Settings.diffuserBufferHours = Mathf.Round(list.Slider(Settings.diffuserBufferHours, 12f, 240f) / 6f) * 6f;
+            // MB_Setting_DiffuserBuffer slider intentionally removed: the diffuser now only
+            // hauls once empty (see WorkGiver_HaulToVaporDiffuser), so diffuserBufferHours is
+            // no longer read anywhere. The field and its ExposeData line are kept so old save
+            // files with a stored value still load without a Scribe warning.
 
             list.GapLine();
             list.CheckboxLabeled("MB_Setting_AutoRelease".Translate(), ref Settings.autoReleaseWhenDone,

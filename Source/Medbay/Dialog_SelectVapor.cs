@@ -22,7 +22,7 @@ namespace Medbay
     /// </summary>
     public class Dialog_SelectVapor : Window
     {
-        private const float RowHeight = 58f;
+        private const float RowHeight = 78f;
 
         private readonly Building_VaporDiffuser diffuser;
         private readonly List<VaporRecipeDef> recipes;
@@ -44,6 +44,11 @@ namespace Medbay
             absorbInputAroundWindow = true;
             closeOnAccept = false;
             closeOnCancel = true;
+
+            // Auto-generated recipes for modded medicine/drugs only exist once BuildCache()
+            // has run once - force that now so this list is complete the first time the
+            // dialog is ever opened, not just after some other code path happened to run it.
+            Building_VaporDiffuser.EnsureRecipesBuilt();
 
             recipes = DefDatabase<VaporRecipeDef>.AllDefsListForReading
                 .Where(r => r.item != null && r.hediff != null)
@@ -159,6 +164,53 @@ namespace Medbay
             GUI.color = Color.white;
         }
 
+        /// <summary>
+        /// "+15% Work Speed, -10% Consciousness" style summary read straight off the hediff's
+        /// first stage. Exists so a row for an auto-generated (modded item) recipe is just as
+        /// legible as a hand-written one - the player should never have to burn a stack of
+        /// something just to find out what it does.
+        /// </summary>
+        private static string EffectSummary(HediffDef hediff)
+        {
+            if (hediff.stages.NullOrEmpty())
+            {
+                return "";
+            }
+            HediffStage stage = hediff.stages[0];
+            List<string> parts = new List<string>();
+
+            if (stage.statOffsets != null)
+            {
+                foreach (StatModifier so in stage.statOffsets)
+                {
+                    // Every statOffset this mod's hediffs use (ImmunityGainSpeed,
+                    // WorkSpeedGlobal, RestFallRateFactor) is a percentage-scale offset, so
+                    // ToStringPercent is safe here and does not depend on a StatDef.ValueToString
+                    // overload that can differ between RimWorld versions.
+                    string sign = so.value >= 0f ? "+" : "";
+                    parts.Add(so.stat.LabelCap + " " + sign + so.value.ToStringPercent());
+                }
+            }
+
+            if (stage.capMods != null)
+            {
+                foreach (PawnCapacityModifier cm in stage.capMods)
+                {
+                    string sign = cm.offset >= 0f ? "+" : "";
+                    parts.Add(cm.capacity.LabelCap + " " + sign + cm.offset.ToStringPercent());
+                }
+            }
+
+            if (!Mathf.Approximately(stage.painFactor, 1f))
+            {
+                string sign = stage.painFactor < 1f ? "-" : "+";
+                parts.Add("MB_Vapor_Pain".Translate() + " " + sign
+                    + Mathf.Abs(1f - stage.painFactor).ToStringPercent());
+            }
+
+            return string.Join(", ", parts);
+        }
+
         private void DrawRow(Rect rect, VaporRecipeDef recipe)
         {
             bool isChosen = chosen == recipe;
@@ -196,6 +248,22 @@ namespace Medbay
             Widgets.Label(detailRect, "MB_Vapor_Detail".Translate(
                 recipe.hoursPerItem.ToString("F1"), recipe.severity.ToStringPercent()));
             GUI.color = Color.white;
+
+            // Third line, full width: the actual stat changes, spelled out plainly. Matters
+            // most for auto-generated (modded) recipes, since nobody hand-wrote a description
+            // for those - the player should be able to tell what a row does without spending
+            // stock to find out.
+            string summary = EffectSummary(recipe.hediff);
+            if (!summary.NullOrEmpty())
+            {
+                Rect summaryRect = new Rect(iconRect.xMax + 8f, rect.y + 50f,
+                    rect.width - iconRect.xMax - 16f, 22f);
+                GUI.color = new Color(0.75f, 0.85f, 0.8f);
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(summaryRect, summary);
+                Text.Font = GameFont.Small;
+                GUI.color = Color.white;
+            }
 
             if (!recipe.hediff.description.NullOrEmpty())
             {

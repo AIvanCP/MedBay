@@ -68,6 +68,10 @@ namespace Medbay
 
         private static Dictionary<ThingDef, VaporRecipeDef> recipeCache;
 
+        /// <summary>Potency at or above this is treated like ultratech medicine (prophylaxis
+        /// instead of plain antiseptic). Vanilla: herbal 0.6, industrial 1.0, ultratech 1.6.</summary>
+        private const float HighPotencyThreshold = 1.3f;
+
         public Building_VaporDiffuser()
         {
             innerContainer = new ThingOwner<Thing>(this, false);
@@ -81,20 +85,114 @@ namespace Medbay
 
         public float HoursLeft => hoursLeft;
 
-        public static VaporRecipeDef RecipeFor(ThingDef def)
+        /// <summary>Builds the cache if it hasn't been built yet. Safe to call as often as
+        /// needed - Dialog_SelectVapor calls this first so it can enumerate the same
+        /// auto-generated recipes RecipeFor() would hand out.</summary>
+        public static void EnsureRecipesBuilt()
         {
             if (recipeCache == null)
             {
-                recipeCache = new Dictionary<ThingDef, VaporRecipeDef>();
-                foreach (VaporRecipeDef recipe in DefDatabase<VaporRecipeDef>.AllDefsListForReading)
+                BuildCache();
+            }
+        }
+
+        public static VaporRecipeDef RecipeFor(ThingDef def)
+        {
+            EnsureRecipesBuilt();
+            return def != null && recipeCache.TryGetValue(def, out VaporRecipeDef found) ? found : null;
+        }
+
+        /// <summary>
+        /// Explicit VaporRecipeDefs (this mod's or another mod's) always win. Anything left
+        /// over that RimWorld itself already flags as medicine or a drug - vanilla or modded,
+        /// since IsMedicine/IsDrug read the same ThingCategory/ingestible fields every mod has
+        /// to set for its item to work with doctors, trading, etc - gets an auto-generated
+        /// recipe instead of being silently refused.
+        ///
+        /// Auto-generated defs are registered with DefDatabase, not just kept in a private
+        /// dictionary: Scribe_Defs (used for SelectedRecipe) looks defs up by defName through
+        /// DefDatabase on load, so an unregistered def would read back as null after a save
+        /// reload. Registering also means Dialog_SelectVapor's existing
+        /// DefDatabase&lt;VaporRecipeDef&gt; query picks them up for free.
+        /// </summary>
+        private static void BuildCache()
+        {
+            recipeCache = new Dictionary<ThingDef, VaporRecipeDef>();
+
+            foreach (VaporRecipeDef recipe in DefDatabase<VaporRecipeDef>.AllDefsListForReading)
+            {
+                if (recipe.item != null && recipe.hediff != null)
                 {
-                    if (recipe.item != null && recipe.hediff != null)
-                    {
-                        recipeCache[recipe.item] = recipe;
-                    }
+                    recipeCache[recipe.item] = recipe;
                 }
             }
-            return def != null && recipeCache.TryGetValue(def, out VaporRecipeDef found) ? found : null;
+
+            HediffDef antiseptic = DefDatabase<HediffDef>.GetNamed("MB_Vapor_Antiseptic");
+            HediffDef prophylaxis = DefDatabase<HediffDef>.GetNamed("MB_Vapor_Prophylaxis");
+            HediffDef calm = DefDatabase<HediffDef>.GetNamed("MB_Vapor_Calm");
+            HediffDef stimulant = DefDatabase<HediffDef>.GetNamed("MB_Vapor_Stimulant");
+
+            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (recipeCache.ContainsKey(def))
+                {
+                    continue; // an explicit recipe (this mod's or another mod's) already covers it
+                }
+
+                VaporRecipeDef made = null;
+
+                if (def.IsMedicine)
+                {
+                    float potency = def.GetStatValueAbstract(StatDefOf.MedicalPotency);
+                    bool highTier = potency >= HighPotencyThreshold;
+                    made = new VaporRecipeDef
+                    {
+                        defName = "MB_Vapor_Auto_" + def.defName,
+                        label = def.label,
+                        item = def,
+                        hediff = highTier ? prophylaxis : antiseptic,
+                        hoursPerItem = Mathf.Clamp(6f + potency * 4f, 6f, 14f),
+                        severity = Mathf.Clamp(potency * 0.6f, 0.4f, 1f),
+                    };
+                }
+                else if (def.IsDrug)
+                {
+                    HediffDef picked;
+                    switch (def.ingestible.drugCategory)
+                    {
+                        case DrugCategory.Social:
+                            picked = calm;
+                            break;
+                        case DrugCategory.Hard:
+                            picked = stimulant;
+                            break;
+                        case DrugCategory.Medical:
+                            picked = antiseptic;
+                            break;
+                        default:
+                            picked = null;
+                            break;
+                    }
+                    if (picked != null)
+                    {
+                        made = new VaporRecipeDef
+                        {
+                            defName = "MB_Vapor_Auto_" + def.defName,
+                            label = def.label,
+                            item = def,
+                            hediff = picked,
+                            hoursPerItem = 5f,
+                            severity = 0.6f,
+                        };
+                    }
+                }
+
+                if (made != null)
+                {
+                    DefDatabase<VaporRecipeDef>.Add(made);
+                    recipeCache[def] = made;
+                }
+            }
         }
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
@@ -174,7 +272,6 @@ namespace Medbay
             return thing != null && SelectedRecipe != null && thing.def == SelectedRecipe.item;
         }
 
-        public float ChargeNeeded => Mathf.Max(0f, MedbayMod.Settings.diffuserBufferHours - hoursLeft);
 
         // ---------------------------------------------------------------- tick
 

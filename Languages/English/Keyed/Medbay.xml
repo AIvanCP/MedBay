@@ -106,6 +106,7 @@
   <MB_Vapor_NoneInStock>none in stock</MB_Vapor_NoneInStock>
   <MB_Vapor_Gives>Gives: {0}</MB_Vapor_Gives>
   <MB_Vapor_Detail>{0} hours per item, strength {1}</MB_Vapor_Detail>
+  <MB_Vapor_Pain>Pain</MB_Vapor_Pain>
   <MB_Vapor_Cancel>Cancel</MB_Vapor_Cancel>
   <MB_Vapor_ClearChoice>Load nothing</MB_Vapor_ClearChoice>
   <MB_Vapor_Confirm>Confirm</MB_Vapor_Confirm>

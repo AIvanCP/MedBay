@@ -68,7 +68,11 @@ namespace Medbay
             {
                 return false;
             }
-            if (diffuser.SelectedRecipe == null || diffuser.ChargeNeeded <= 0f)
+            // Only haul in a replacement once the diffuser is completely empty - no
+            // pre-stocking a backlog. ChargeNeeded / the buffer-hours setting is no longer
+            // consulted here, since "keep several hours of stock ahead" is the opposite of
+            // "never hold more than one item at a time".
+            if (diffuser.SelectedRecipe == null || diffuser.LoadedCount > 0)
             {
                 return false;
             }
@@ -89,7 +93,7 @@ namespace Medbay
             Job job = HaulAIUtility.HaulToContainerJob(pawn, found, t);
             if (job != null)
             {
-                job.count = Mathf.Min(job.count, 10);
+                job.count = Mathf.Min(job.count, 1);
             }
             return job;
         }
